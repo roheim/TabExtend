@@ -7,17 +7,21 @@
 #   run.sh logs     show what the host printed
 #   run.sh stop     remove the container (the VM stays; `colima delete tabextend`)
 #
+# PORT=47421 runs a second, separate host beside the first.
+#
 # Approve pairing by code with: run.sh yes
 set -eu
 profile=tabextend
+port=${PORT:-47420}
 name=tabextend-testhost
+[ "$port" = 47420 ] || name=$name-$port
 repo=$(cd "$(dirname "$0")/../.." && pwd)
 d() { docker --context "colima-$profile" "$@"; }
 
 host() {
     d rm -f "$name" >/dev/null 2>&1 || true
     # The pipe stays open for the life of the host, so answers can be typed in.
-    d run -d --name "$name" -p 127.0.0.1:47420:47420 -v tabextend-testhost-data:/data \
+    d run -d --name "$name" -p "127.0.0.1:$port:47420" -v "$name-data:/data" \
         -e XDG_DATA_HOME=/data tabextend-testhost sh -c \
         "mkfifo /tmp/answers && exec 3<>/tmp/answers && exec tabextend $1 --test-pattern --listen 0.0.0.0 --max-width ${MAX_WIDTH:-1600} <&3 2>&1" >/dev/null
     sleep 2
