@@ -18,6 +18,7 @@
 		B04273BE1F1490BB7C2E9970 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BB2D2EC954690FD31C8C8D4 /* AppModel.swift */; };
 		B5960014FA2689EB4BEFCABA /* Screens.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC59199470DAD4CA471E37E9 /* Screens.swift */; };
 		CFF62402E8A3310B1FDAA6D9 /* Identity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0626CB0C142A983C42B76B65 /* Identity.swift */; };
+		D3156808D729DB4D16A35EE8 /* AudioPlayerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89BC2CD8BB4A6813FE0455D1 /* AudioPlayerTests.swift */; };
 		DB639D5FCC5A57F03046DD32 /* TabExtendApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2D188DF55C3201F64A7A566 /* TabExtendApp.swift */; };
 		DDEA381D948709E5F325F99B /* Scanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = B737B4A2F1EE66FB2BE4AA65 /* Scanner.swift */; };
 		E701BEE9F31711205601FF1C /* StreamView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3EB69FE1D9D9245965683D5 /* StreamView.swift */; };
@@ -43,6 +44,7 @@
 		5BB2D2EC954690FD31C8C8D4 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		68E4D57B1177BE8F899A04B4 /* TabExtend.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TabExtend.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		81F9B8C28D79CF1A6A89DC84 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		89BC2CD8BB4A6813FE0455D1 /* AudioPlayerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayerTests.swift; sourceTree = "<group>"; };
 		A2D188DF55C3201F64A7A566 /* TabExtendApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabExtendApp.swift; sourceTree = "<group>"; };
 		A30322A7D740C182254D4D9F /* TabExtendTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TabExtendTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B3EB69FE1D9D9245965683D5 /* StreamView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamView.swift; sourceTree = "<group>"; };
@@ -69,6 +71,7 @@
 			isa = PBXGroup;
 			children = (
 				3C574587A84056C12F40FCE3 /* AppModelTests.swift */,
+				89BC2CD8BB4A6813FE0455D1 /* AudioPlayerTests.swift */,
 				33C8F34BE4E7483128C07E84 /* IdentityTests.swift */,
 			);
 			path = TabExtendTests;
@@ -212,6 +215,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				511EAB0FF9AEF5EFD28BA160 /* AppModelTests.swift in Sources */,
+				D3156808D729DB4D16A35EE8 /* AudioPlayerTests.swift in Sources */,
 				81C02C94D914C8029E379B28 /* IdentityTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -322,7 +326,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.st3inberg.TabExtendTests;
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 2;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TabExtend.app/TabExtend";
 			};
 			name = Debug;
@@ -340,7 +344,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.st3inberg.tabextend.ios;
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 2;
 			};
 			name = Debug;
 		};
@@ -356,7 +360,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.st3inberg.TabExtendTests;
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 2;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TabExtend.app/TabExtend";
 			};
 			name = Release;
@@ -433,7 +437,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.st3inberg.tabextend.ios;
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 2;
 			};
 			name = Release;
 		};

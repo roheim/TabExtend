@@ -2,8 +2,25 @@ import Foundation
 import Network
 import Security
 
-enum LinkError: Error {
-    case unreachable, tls, closed
+public enum LinkError: LocalizedError, Equatable {
+    case unreachable, tls, closed, localNetworkDenied
+
+    public var errorDescription: String? {
+        switch self {
+        case .unreachable:
+            "Could not reach the computer. Check that TabExtend is running there and that both are on the same network."
+        case .tls:
+            "Secure connection failed. If TabExtend was reinstalled on the computer, pair again from Settings."
+        case .closed: "The connection to the computer was lost."
+        case .localNetworkDenied:
+            "TabExtend is not allowed to use the local network. Allow it in Settings > Privacy & Security > Local Network."
+        }
+    }
+
+    /// Why a connection is still waiting.
+    static func waiting(_ reason: NWPath.UnsatisfiedReason?) -> LinkError {
+        reason == .localNetworkDenied ? .localNetworkDenied : .unreachable
+    }
 }
 
 /// TLS to the computer: TLS 1.3 only, the host pinned by certificate
@@ -67,7 +84,7 @@ final class Link: @unchecked Sendable {
                         self.lock.withLock { self.rejected = true }
                         finish(.failure(LinkError.tls))
                     } else {
-                        finish(.failure(LinkError.unreachable))
+                        finish(.failure(LinkError.waiting(self.connection.currentPath?.unsatisfiedReason)))
                     }
                     self.connection.cancel()
                 case .cancelled: finish(.failure(LinkError.closed))

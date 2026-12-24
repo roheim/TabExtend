@@ -177,9 +177,8 @@ public final class Session: @unchecked Sendable {
         switch error {
         case LinkError.unreachable:
             emit(.waiting)
-        case LinkError.tls:
-            emit(.status(
-                "Secure connection failed. If TabExtend was reinstalled on the computer, pair again from Settings."))
+        case LinkError.tls, LinkError.localNetworkDenied:
+            emit(.status(error.localizedDescription))
         default:
             emit(.status("Connection lost. Trying again…"))
         }

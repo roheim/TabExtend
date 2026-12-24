@@ -35,10 +35,14 @@ final class AppModel {
 
     @ObservationIgnored let streamView = StreamUIView()
     @ObservationIgnored private let store = ComputerStore()
-    @ObservationIgnored private lazy var discovery = Discovery { [weak self] found in
-        self?.computers = found
-        self?.followMovedComputer(found)
-    }
+    @ObservationIgnored private lazy var discovery = Discovery(
+        onChange: { [weak self] found in
+            guard let self else { return }
+            if !found.isEmpty && error == LinkError.localNetworkDenied.errorDescription { error = nil }
+            computers = found
+            followMovedComputer(found)
+        },
+        onDenied: { [weak self] in self?.error = LinkError.localNetworkDenied.errorDescription })
     @ObservationIgnored private var session: Session?
     @ObservationIgnored private var media: Media?
     /// Tells a live session's events from a stopped one's.
