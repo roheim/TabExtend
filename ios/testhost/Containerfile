@@ -1,0 +1,14 @@
+# A Linux TabExtend host that streams a test pattern, for testing the iPad
+# app on a Mac with no Linux desktop. See run.sh.
+FROM registry.fedoraproject.org/fedora:44
+RUN dnf -y install --setopt=install_weak_deps=False \
+        cargo gcc pkgconf-pkg-config gstreamer1-devel \
+        gstreamer1-plugins-base gstreamer1-plugins-good gstreamer1-plugins-bad-free \
+        openh264 gstreamer1-plugin-openh264 gstreamer1-plugins-ugly-free \
+    && dnf clean all
+WORKDIR /src
+COPY Cargo.toml Cargo.lock ./
+COPY crates ./crates
+RUN cargo build --release -p tabextend-host \
+    && cp target/release/tabextend /usr/local/bin/ \
+    && rm -rf target /root/.cargo/registry
