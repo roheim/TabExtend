@@ -8,8 +8,8 @@ import TabExtendKit
 /// where there is no enclave (the simulator) it is an ordinary keychain key.
 /// The computer remembers the certificate's fingerprint when pairing.
 enum Identity {
-    private static let label = "tabextend-client"
-    private static let tag = Data(label.utf8)
+    /// Tests use another, so that running them does not unpair the app.
+    static let appLabel = "tabextend-client"
 
     struct Failure: LocalizedError {
         let what: String
@@ -17,10 +17,10 @@ enum Identity {
         var errorDescription: String? { "\(what) failed (\(status))" }
     }
 
-    static func loadOrCreate() throws -> SecIdentity {
-        if let identity = load() { return identity }
-        delete()  // a half-made one from an interrupted first run
-        let key = try makeKey(secureEnclave: true) ?? makeKey(secureEnclave: false)
+    static func loadOrCreate(_ label: String = appLabel) throws -> SecIdentity {
+        if let identity = load(label) { return identity }
+        delete(label)  // a half-made one from an interrupted first run
+        let key = try makeKey(label, secureEnclave: true) ?? makeKey(label, secureEnclave: false)
         guard let key else { throw Failure(what: "Making a key", status: errSecNotAvailable) }
         let der = try Certificate.selfSigned(commonName: "TabExtend iPad", key: key)
         guard let certificate = SecCertificateCreateWithData(nil, der as CFData) else {
@@ -32,24 +32,24 @@ enum Identity {
         ]
         let status = SecItemAdd(add as CFDictionary, nil)
         guard status == errSecSuccess else { throw Failure(what: "Saving the certificate", status: status) }
-        guard let identity = load() else { throw Failure(what: "Reading the identity", status: errSecItemNotFound) }
+        guard let identity = load(label) else { throw Failure(what: "Reading the identity", status: errSecItemNotFound) }
         return identity
     }
 
-    static func delete() {
+    static func delete(_ label: String = appLabel) {
         SecItemDelete([kSecClass: kSecClassCertificate, kSecAttrLabel: label] as CFDictionary)
-        SecItemDelete([kSecClass: kSecClassKey, kSecAttrApplicationTag: tag] as CFDictionary)
+        SecItemDelete([kSecClass: kSecClassKey, kSecAttrApplicationTag: Data(label.utf8)] as CFDictionary)
     }
 
-    private static func load() -> SecIdentity? {
+    private static func load(_ label: String) -> SecIdentity? {
         let query: [CFString: Any] = [kSecClass: kSecClassIdentity, kSecAttrLabel: label, kSecReturnRef: true]
         var found: CFTypeRef?
         guard SecItemCopyMatching(query as CFDictionary, &found) == errSecSuccess, let found else { return nil }
         return (found as! SecIdentity)
     }
 
-    private static func makeKey(secureEnclave: Bool) throws -> SecKey? {
-        var privateKey: [CFString: Any] = [kSecAttrIsPermanent: true, kSecAttrApplicationTag: tag]
+    private static func makeKey(_ label: String, secureEnclave: Bool) throws -> SecKey? {
+        var privateKey: [CFString: Any] = [kSecAttrIsPermanent: true, kSecAttrApplicationTag: Data(label.utf8)]
         var attributes: [CFString: Any] = [kSecAttrKeyType: kSecAttrKeyTypeECSECPrimeRandom, kSecAttrKeySizeInBits: 256]
         if secureEnclave {
             guard

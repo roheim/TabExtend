@@ -11,6 +11,7 @@
 		322EF57042CED9BFB4D33F6D /* Discovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBEF939DB98724A3BD80D795 /* Discovery.swift */; };
 		3DA1C86B40FA52BF272129BD /* TabExtendKit in Frameworks */ = {isa = PBXBuildFile; productRef = 108DC5EC22BCDFB393A5F582 /* TabExtendKit */; };
 		3FF9D604CDDC27273E2F2340 /* VideoDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4132F2BA7EC1FA4A060F3846 /* VideoDecoder.swift */; };
+		511EAB0FF9AEF5EFD28BA160 /* AppModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C574587A84056C12F40FCE3 /* AppModelTests.swift */; };
 		6FCC534D6493CA8F113963FF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F8596231EDC656D3451B1465 /* Assets.xcassets */; };
 		81C02C94D914C8029E379B28 /* IdentityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33C8F34BE4E7483128C07E84 /* IdentityTests.swift */; };
 		8378BCF22C09EB4575A6CFBA /* AudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFDD33C385696E283A8224C8 /* AudioPlayer.swift */; };
@@ -36,6 +37,7 @@
 		0626CB0C142A983C42B76B65 /* Identity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Identity.swift; sourceTree = "<group>"; };
 		09DCC312EAE2DC4F3C1189BC /* Media.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Media.swift; sourceTree = "<group>"; };
 		33C8F34BE4E7483128C07E84 /* IdentityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IdentityTests.swift; sourceTree = "<group>"; };
+		3C574587A84056C12F40FCE3 /* AppModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModelTests.swift; sourceTree = "<group>"; };
 		4132F2BA7EC1FA4A060F3846 /* VideoDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoDecoder.swift; sourceTree = "<group>"; };
 		427DEEB22AC99F4D46C2121E /* TabExtendKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = TabExtendKit; path = TabExtendKit; sourceTree = SOURCE_ROOT; };
 		5BB2D2EC954690FD31C8C8D4 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
@@ -66,6 +68,7 @@
 		295B808787A36F88FF59EDF8 /* TabExtendTests */ = {
 			isa = PBXGroup;
 			children = (
+				3C574587A84056C12F40FCE3 /* AppModelTests.swift */,
 				33C8F34BE4E7483128C07E84 /* IdentityTests.swift */,
 			);
 			path = TabExtendTests;
@@ -208,6 +211,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				511EAB0FF9AEF5EFD28BA160 /* AppModelTests.swift in Sources */,
 				81C02C94D914C8029E379B28 /* IdentityTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

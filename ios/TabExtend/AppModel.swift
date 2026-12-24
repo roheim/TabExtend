@@ -50,7 +50,6 @@ final class AppModel {
     @ObservationIgnored private var streamedSize = CGSize.zero
     @ObservationIgnored private var statsTimer: Task<Void, Never>?
     @ObservationIgnored private var resize: Task<Void, Never>?
-    @ObservationIgnored private var screenBeforeLink = Screen.pairing
     @ObservationIgnored private var inBackground = false
 
     init() {
@@ -127,9 +126,9 @@ final class AppModel {
             return
         }
         if fromOutside {
-            screenBeforeLink = screen == .streaming ? idleScreen : screen
+            // Only ask. Whatever is on screen, a picture included, stays.
+            streamView.releaseInput()
             linkToConfirm = link
-            show(screenBeforeLink)
         } else {
             startPairing(.withToken(link.host, token: link.token), name: nil)
         }
@@ -141,10 +140,7 @@ final class AppModel {
         startPairing(.withToken(link.host, token: link.token), name: nil)
     }
 
-    func cancelLink() {
-        linkToConfirm = nil
-        show(screenBeforeLink)
-    }
+    func cancelLink() { linkToConfirm = nil }
 
     private func startPairing(_ target: Target, name: String?) {
         stopSearching()
@@ -315,7 +311,6 @@ final class AppModel {
             error = nil
             streamView.videoSize = CGSize(width: width, height: height)
             stats = "\(width)×\(height)"
-            linkToConfirm = nil
             show(.streaming)
             watchStats()
         case let .gaveUp(reason):
