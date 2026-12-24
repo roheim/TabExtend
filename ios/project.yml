@@ -1,0 +1,63 @@
+# TabExtend.xcodeproj is generated from this with XcodeGen and committed, so
+# building needs only Xcode. After changing this file: `xcodegen generate`.
+name: TabExtend
+options:
+  bundleIdPrefix: io.github.st3inberg
+  deploymentTarget:
+    iOS: "26.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "2"
+    MARKETING_VERSION: 0.2.0
+    CURRENT_PROJECT_VERSION: 1
+packages:
+  TabExtendKit:
+    path: TabExtendKit
+targets:
+  TabExtend:
+    type: application
+    platform: iOS
+    sources: [TabExtend]
+    dependencies:
+      - package: TabExtendKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.st3inberg.tabextend.ios
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    info:
+      path: TabExtend/Info.plist
+      properties:
+        CFBundleDisplayName: TabExtend
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UIApplicationSupportsIndirectInputEvents: true
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSCameraUsageDescription: The camera scans the pairing code your computer shows.
+        NSLocalNetworkUsageDescription: TabExtend connects to your computer on the local network.
+        NSBonjourServices: [_tabextend._tcp]
+        CFBundleURLTypes:
+          - CFBundleURLName: io.github.st3inberg.tabextend.pair
+            CFBundleURLSchemes: [tabextend]
+  TabExtendTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [TabExtendTests]
+    dependencies:
+      - target: TabExtend
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: true
+schemes:
+  TabExtend:
+    build:
+      targets:
+        TabExtend: all
+    test:
+      targets: [TabExtendTests]
