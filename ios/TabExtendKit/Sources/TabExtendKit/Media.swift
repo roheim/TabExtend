@@ -81,5 +81,7 @@ public struct AudioBudget: Sendable {
         return true
     }
 
+    public mutating func reset() { queued = 0 }
+
     public mutating func played(_ frames: Int) { queued = max(0, queued - frames) }
 }

@@ -128,7 +128,11 @@ enum LiveHost {
         let output = try run(command)
         let line = output.split(separator: "\n").first { $0.hasPrefix("tabextend://") }
         let uri = try #require(line, "no link in: \(output)")
-        return try #require(PairingLink(uri.replacingOccurrences(of: "host=0.0.0.0", with: "host=127.0.0.1")))
+        // The host prints its own port; PORT is where the container publishes it.
+        let port = ProcessInfo.processInfo.environment["PORT"] ?? "47420"
+        return try #require(PairingLink(
+            uri.replacingOccurrences(of: "host=0.0.0.0", with: "host=127.0.0.1")
+                .replacingOccurrences(of: "port=47420", with: "port=\(port)")))
     }
 
     /// A fresh client identity that never touches a keychain, with the

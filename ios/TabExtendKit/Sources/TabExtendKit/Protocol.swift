@@ -74,13 +74,17 @@ public enum Message: Equatable, Sendable {
     case audio(ptsUs: UInt64, pcm: Data)
 }
 
-public enum ProtocolError: Error, Equatable {
+public enum ProtocolError: LocalizedError, Equatable {
     case badLength(tag: UInt8, length: UInt32)
     case unknownTag(UInt8)
     case truncated
     case trailingBytes
     case badString
     case unknownValue(String, UInt8)
+
+    public var errorDescription: String? {
+        "The computer sent something this app does not understand. Update TabExtend on both."
+    }
 }
 
 private enum Tag: UInt8 {

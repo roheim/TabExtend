@@ -7,12 +7,14 @@ import TabExtendKit
 @MainActor
 final class Discovery {
     private let onChange: ([FoundComputer]) -> Void
+    private let onDenied: () -> Void
     private var browser: NWBrowser?
     private var found: [String: FoundComputer] = [:]
     private var resolving: [String: NWConnection] = [:]
 
-    init(onChange: @escaping ([FoundComputer]) -> Void) {
+    init(onChange: @escaping ([FoundComputer]) -> Void, onDenied: @escaping () -> Void) {
         self.onChange = onChange
+        self.onDenied = onDenied
     }
 
     func start() {
@@ -20,6 +22,11 @@ final class Discovery {
         let browser = NWBrowser(for: .bonjourWithTXTRecord(type: "_tabextend._tcp", domain: nil), using: .tcp)
         browser.browseResultsChangedHandler = { [weak self] results, _ in
             MainActor.assumeIsolated { self?.update(results) }
+        }
+        browser.stateUpdateHandler = { [weak self] state in
+            // -65570: the user has not allowed local network access.
+            guard case .waiting(.dns(-65570)) = state else { return }
+            MainActor.assumeIsolated { self?.onDenied() }
         }
         browser.start(queue: .main)
         self.browser = browser

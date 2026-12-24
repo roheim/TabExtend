@@ -24,6 +24,8 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.st3inberg.tabextend.ios
+        # XcodeGen puts "1,2" on each iOS target; this is an iPad app.
+        TARGETED_DEVICE_FAMILY: "2"
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
     info:
       path: TabExtend/Info.plist
@@ -54,6 +56,8 @@ targets:
     settings:
       base:
         GENERATE_INFOPLIST_FILE: true
+        # XcodeGen puts "1,2" on each iOS target; this is an iPad app.
+        TARGETED_DEVICE_FAMILY: "2"
 schemes:
   TabExtend:
     build:
