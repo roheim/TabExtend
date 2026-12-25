@@ -9,8 +9,16 @@ struct RootView: View {
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            StreamView(view: model.streamView)
-                .ignoresSafeArea()
+            // Black shows around the picture where a phone keeps it clear of
+            // the Dynamic Island.
+            Color.black.ignoresSafeArea()
+            GeometryReader { space in
+                let safe = space.safeAreaInsets
+                let keep = pictureInsets(phone: isPhone, top: safe.top, left: safe.leading, right: safe.trailing)
+                StreamView(view: model.streamView)
+                    .padding(EdgeInsets(top: keep.top, leading: keep.left, bottom: 0, trailing: keep.right))
+                    .ignoresSafeArea()
+            }
             if streaming {
                 if model.showStats {
                     Text(model.stats)
@@ -60,7 +68,7 @@ struct RootView: View {
 
     private func linkWarning(_ link: PairingLink) -> String {
         var text = """
-            A link asks this iPad to pair with a computer. Only continue if you just opened the pairing window \
+            A link asks this \(deviceKind) to pair with a computer. Only continue if you just opened the pairing window \
             in TabExtend on your own computer: a paired computer receives everything you type and tap here.
 
             \(link.host.address):\(link.host.port)
@@ -107,13 +115,19 @@ private struct Page<Hero: View, Content: View>: View {
     }
 }
 
-/// A computer and an iPad. While connecting, a window travels from one to the
-/// other; after a failure the iPad turns red.
+/// A computer and a tablet or phone. While connecting, a window travels from one to the
+/// other; after a failure the device turns red.
 private struct Illustration: View {
     var active = false
     var failed = false
+    @Environment(\.verticalSizeClass) private var height
 
     var body: some View {
+        // A phone on its side has no room for it beside the text that matters.
+        if height != .compact { drawing }
+    }
+
+    private var drawing: some View {
         TimelineView(.animation(paused: !active)) { timeline in
             let travel = active ? timeline.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1.6) / 1.6 : 1
             Canvas { context, size in
@@ -248,7 +262,7 @@ private struct PairingScreen: View {
                 Page {
                     Illustration(active: model.isPairing && model.busy)
                     Headline(
-                        title: "Use this iPad as a second screen",
+                        title: "Use this \(deviceKind) as a second screen",
                         text: "On your computer, open TabExtend and choose Pair a Tablet. Then scan its QR code, or find the computer on your network.")
                 } content: {
                     if let error = model.error { ErrorBanner(text: error) }
@@ -326,24 +340,31 @@ private struct CodeCard: View {
     var body: some View {
         Text("Pairing with \(computer)").font(.title.weight(.semibold))
         Text("Check that \(computer) shows the same code, then choose Allow there.").foregroundStyle(.secondary)
-        HStack(spacing: 8) {
-            ForEach(Array(code.enumerated()), id: \.offset) { _, character in
-                if character == " " {
-                    Spacer().frame(width: 8)
-                } else {
-                    Text(String(character))
-                        .font(.system(size: 40, weight: .medium, design: .monospaced))
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 8)
-                        .background(Color.accentColor.opacity(0.18), in: RoundedRectangle(cornerRadius: 14))
-                }
-            }
+        ViewThatFits(in: .horizontal) {
+            digits(size: 40, padding: 12)
+            digits(size: 32, padding: 8)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Pairing code \(code)")
         HStack(spacing: 12) {
             ProgressView()
             Text("Waiting for you to allow it on the computer…").font(.subheadline)
+        }
+    }
+
+    private func digits(size: CGFloat, padding: CGFloat) -> some View {
+        HStack(spacing: 8) {
+            ForEach(Array(code.enumerated()), id: \.offset) { _, character in
+                if character == " " {
+                    Spacer().frame(width: 8)
+                } else {
+                    Text(String(character))
+                        .font(.system(size: size, weight: .medium, design: .monospaced))
+                        .padding(.horizontal, padding)
+                        .padding(.vertical, 8)
+                        .background(Color.accentColor.opacity(0.18), in: RoundedRectangle(cornerRadius: 14))
+                }
+            }
         }
     }
 }
@@ -371,9 +392,15 @@ private struct HomeScreen: View {
                 }
             } content: {
                 Card(title: "Tips") {
-                    Label("The iPad is the screen to the right: drag windows past the right edge", systemImage: "desktopcomputer")
+                    Label("The \(deviceKind) is the screen to the right: drag windows past the right edge", systemImage: "desktopcomputer")
                     Label("To hear the computer here, choose TabExtend as its sound output", systemImage: "speaker.wave.2")
-                    Label("While streaming, swipe up from the bottom edge twice to leave", systemImage: "hand.point.up.left")
+                    // A phone with a Home button has no home indicator to swipe.
+                    let homeButton = isPhone && model.streamView.window?.safeAreaInsets.bottom == 0
+                    Label(
+                        homeButton
+                            ? "While streaming, press the Home button to leave"
+                            : "While streaming, swipe up from the bottom edge twice to leave",
+                        systemImage: "hand.point.up.left")
                 }
                 .font(.subheadline)
             }

@@ -2,7 +2,7 @@ import Foundation
 import Security
 import TabExtendKit
 
-/// This iPad's key and self-signed certificate, in the keychain.
+/// This device's key and self-signed certificate, in the keychain.
 ///
 /// The key is made in the Secure Enclave, so it can never leave the device;
 /// where there is no enclave (the simulator) it is an ordinary keychain key.
@@ -17,12 +17,12 @@ enum Identity {
         var errorDescription: String? { "\(what) failed (\(status))" }
     }
 
-    static func loadOrCreate(_ label: String = appLabel) throws -> SecIdentity {
+    @MainActor static func loadOrCreate(_ label: String = appLabel) throws -> SecIdentity {
         if let identity = load(label) { return identity }
         delete(label)  // a half-made one from an interrupted first run
         let key = try makeKey(label, secureEnclave: true) ?? makeKey(label, secureEnclave: false)
         guard let key else { throw Failure(what: "Making a key", status: errSecNotAvailable) }
-        let der = try Certificate.selfSigned(commonName: "TabExtend iPad", key: key)
+        let der = try Certificate.selfSigned(commonName: "TabExtend \(deviceKind)", key: key)
         guard let certificate = SecCertificateCreateWithData(nil, der as CFData) else {
             throw Failure(what: "Making a certificate", status: errSecDecode)
         }

@@ -4,6 +4,10 @@ import UIKit
 
 enum Screen { case pairing, home, settings, streaming }
 
+/// "iPhone" or "iPad", for what the app says about itself.
+@MainActor let deviceKind = UIDevice.current.model
+@MainActor let isPhone = UIDevice.current.userInterfaceIdiom == .phone
+
 /// The app's state and what the screens can do. Mirrors `MainActivity.kt`.
 @MainActor
 @Observable
@@ -90,7 +94,10 @@ final class AppModel {
         resize?.cancel()
         resize = Task {
             try? await Task.sleep(for: .milliseconds(session == nil ? 0 : 500))
-            guard !Task.isCancelled, pixelSize != streamedSize else { return }
+            let pairing = isPairing && session != nil
+            guard !Task.isCancelled, needsNewStream(size: pixelSize, streamed: streamedSize, pairing: pairing) else {
+                return
+            }
             restartSession()
         }
     }
@@ -98,7 +105,7 @@ final class AppModel {
     func scenePhaseChanged(_ phase: ScenePhase) {
         switch phase {
         case .background:
-            // iPadOS suspends the app: disconnect cleanly. The computer
+            // The system suspends the app: disconnect cleanly. The computer
             // keeps the monitor for ten seconds.
             inBackground = true
             stopSession()
@@ -120,7 +127,7 @@ final class AppModel {
 
     /// A pairing link. One from outside the app (a web page, a message,
     /// another app) is shown for confirmation first: otherwise any link could
-    /// pair this iPad with a stranger's computer, which would then receive
+    /// pair this device with a stranger's computer, which would then receive
     /// everything typed and tapped here. Scanning or pasting in the app is
     /// already the user's own choice.
     func open(link text: String, fromOutside: Bool) {
@@ -231,7 +238,8 @@ final class AppModel {
         let size = pixelSize
         let fps = min(Double(streamView.window?.screen.maximumFramesPerSecond ?? 60), 60)
         let (width, height) = StreamSize.forDisplay(width: Int(size.width), height: Int(size.height), fps: fps)
-        let density = 132 * streamView.traitCollection.displayScale * Double(width) / size.width
+        let density = densityDpi(
+            phone: isPhone, scale: streamView.traitCollection.displayScale, streamWidth: width, viewPixels: size.width)
         return DisplayInfo(
             width: UInt32(width), height: UInt32(height), densityDpi: UInt32(density), refreshMillihz: UInt32(fps * 1000))
     }
@@ -246,7 +254,7 @@ final class AppModel {
         do {
             identity = try Identity.loadOrCreate()
         } catch {
-            self.error = "Could not create this iPad's key: \(error.localizedDescription)"
+            self.error = "Could not create this \(deviceKind)'s key: \(error.localizedDescription)"
             return
         }
         busy = true
@@ -295,7 +303,7 @@ final class AppModel {
             waiting = true
             busy = false
             error = nil
-            status = "Open TabExtend on the computer. This iPad connects by itself once it is running on the same network."
+            status = "Open TabExtend on the computer. This \(deviceKind) connects by itself once it is running on the same network."
             statsTimer?.cancel()
             if screen == .streaming { show(idleScreen) }
             // The computer may have a new address: look for it by its id.
@@ -317,6 +325,7 @@ final class AppModel {
             stats = "\(width)×\(height)"
             show(.streaming)
             watchStats()
+            sizeChanged()  // the device may have been turned while pairing
         case let .gaveUp(reason):
             pendingTarget = nil
             pendingName = nil
@@ -359,7 +368,7 @@ final class AppModel {
     }
 }
 
-/// The one computer this iPad is paired with.
+/// The one computer this device is paired with.
 struct ComputerStore {
     struct Saved: Codable {
         var computer: Computer

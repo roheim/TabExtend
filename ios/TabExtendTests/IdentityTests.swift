@@ -1,11 +1,12 @@
 import Foundation
 import Security
 import Testing
+import UIKit
 
 @testable import TabExtend
 
 /// Needs the keychain, so it runs inside the app (on a simulator or iPad).
-@Suite(.serialized) struct IdentityTests {
+@MainActor @Suite(.serialized) struct IdentityTests {
     private let label = "tabextend-test"
 
     @Test func theIdentityIsCreatedOnceAndKept() throws {
@@ -22,6 +23,16 @@ import Testing
 
         Identity.delete(label)
         #expect(try fingerprint(Identity.loadOrCreate(label)) != fingerprint(first))
+    }
+
+    @Test func theCertificateSaysWhatKindOfDeviceThisIs() throws {
+        Identity.delete(label)
+        defer { Identity.delete(label) }
+        var certificate: SecCertificate?
+        SecIdentityCopyCertificate(try Identity.loadOrCreate(label), &certificate)
+        #expect(
+            SecCertificateCopySubjectSummary(try #require(certificate)) as String?
+                == "TabExtend \(UIDevice.current.model)")
     }
 
     private func fingerprint(_ identity: SecIdentity) throws -> Data {
