@@ -76,6 +76,7 @@ you, you can [buy me a coffee](https://buymeacoffee.com/st3nberg) to keep it goi
 - [How it works](docs/architecture.md): diagrams of the whole program and its algorithms
 - [Status](docs/status.md): what works, what does not and why
 - [Setup tutorial](docs/setup.md): install, build and check your machine
+- [TabExtend on iPad and iPhone](docs/ipados.md): build and install the app
 - [Development guide](docs/development.md): code layout, tests, tablet debugging
 - [Product requirements](docs/PRD.md): goals, requirements, roadmap
 - [M0 spike notes](docs/m0-spike.md): measurements on the reference hardware
