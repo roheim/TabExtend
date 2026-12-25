@@ -79,3 +79,11 @@ return. The host keeps the monitor for 10 seconds.
 Project layout inside `ios/` (prefer a committed Xcode project that needs no
 extra generator), app icon, wording, and a short `docs/` page on building and
 installing with a free Apple ID.
+
+## 2026-12-25: iPhone
+
+The same app now runs on iPhone (iOS 26 or later), with no new features. On a
+phone the picture keeps clear of the Dynamic Island or notch (the rule, and the
+Home-button exception, are in `Geometry.swift`), the monitor reports about 153
+points per inch instead of 132, and a change of size during pairing no longer
+reconnects.

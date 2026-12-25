@@ -1,17 +1,19 @@
-# TabExtend on iPad
+# TabExtend on iPad and iPhone
 
-The iPadOS app (`ios/`) does what the Android app does: it is a second screen
+The app in `ios/` runs on iPad and iPhone and does what the Android app does: it is a second screen
 for a Linux computer running TabExtend. There is no download for it. You build
-it on a Mac and install it on your own iPad.
+it on a Mac and install it on your own device. The steps below say iPad; they are the
+same on an iPhone (where Settings says iOS).
 
 > **Status: work in progress.** The app has been tested in the iOS Simulator
 > against the test-pattern host only. It has not yet run on a real iPad or
-> with a real Linux desktop.
+> iPhone, or with a real Linux desktop.
 
 ## What you need
 
 - A Mac with Xcode.
-- An iPad with iPadOS 26 or later, and a cable for the first install.
+- An iPad with iPadOS 26 or later, or an iPhone with iOS 26 or later, and a
+  cable for the first install.
 - An Apple ID. A free one is enough.
 - A Linux computer running TabExtend (see [setup.md](setup.md)), on the same
   network as the iPad.
@@ -46,7 +48,19 @@ membership makes it last a year.
 If the computer is not found, check **Settings > Privacy & Security > Local
 Network** on the iPad.
 
-To leave the picture, swipe up from the bottom edge twice.
+To leave the picture, swipe up from the bottom edge twice, or press the Home
+button on a phone that has one.
+
+## On an iPhone
+
+- The picture keeps clear of the Dynamic Island or notch, with black around it.
+  An iPad shows it edge to edge.
+- The computer gets a monitor the shape of the phone as you hold it. Hold the
+  phone on its side for a wide one.
+- The monitor is small for a desktop: raise its scale on the computer if text
+  is too small to read or windows too small to hit.
+- There is no on-screen keyboard. Typing needs a hardware keyboard, as on iPad
+  and Android.
 
 ## Developing without a Linux computer
 

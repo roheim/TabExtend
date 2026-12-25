@@ -34,17 +34,17 @@ cargo run -p tabextend-app                          # the GTK app
 ./gradlew testDebugUnitTest --tests '*ProtocolTest'
 ```
 
-### iPadOS (macOS with Xcode, iPadOS 26 or later)
+### iPadOS and iOS (macOS with Xcode, version 26 or later)
 
 ```sh
 swift test --package-path ios/TabExtendKit                        # logic and networking, no simulator
 swift test --package-path ios/TabExtendKit --filter ProtocolTests
 xcodebuild test -project ios/TabExtend.xcodeproj -scheme TabExtend \
-  -destination 'platform=iOS Simulator,name=iPad Pro 11-inch (M5)'
+  -destination 'platform=iOS Simulator,name=iPad Pro 11-inch (M5)'   # or an iPhone, e.g. name=iPhone 17e
 ios/testhost/run.sh start    # test-pattern host in a Colima VM, at 127.0.0.1:47420 for the simulator
 ```
 
-`ios/TabExtend.xcodeproj` is generated from `ios/project.yml` and committed. Change `project.yml`, then run `xcodegen generate` in `ios/`; edits made to the project file are lost. CI does not build `ios/`.
+`ios/TabExtend.xcodeproj` is generated from `ios/project.yml` and committed. Change `project.yml`, then run `xcodegen generate` in `ios/`; edits made to the project file are lost. One app serves iPad and iPhone: check layout changes on both. CI does not build `ios/`.
 
 ## Architecture
 
